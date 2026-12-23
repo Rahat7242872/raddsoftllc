@@ -18,6 +18,18 @@
 
   --animate-travel: travel 5s ease-in-out infinite;
 
+  --animate-sign: sign 6s ease-in-out infinite;
+
+  @keyframes sign {
+    0% {
+      stroke-dasharray: 0 1;
+    }
+    45%,
+    100% {
+      stroke-dasharray: 1 0;
+    }
+  }
+
   @keyframes travel {
     to {
       transform: translateX(100%);

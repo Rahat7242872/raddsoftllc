@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
-import LottiePlayer from "../../components/LottiePlayer";
+import ServiceVisual from "../../components/service/ServiceVisual";
 import SceneFrame from "../../components/three/SceneFrame";
 import { siteConfig } from "../../lib/site";
 
@@ -63,7 +63,7 @@ export default function Hero() {
               </Link>
               <a
                 href="#services"
-                className="inline-flex items-center justify-center rounded-xl border-2 border-indigo-600 px-8 py-4 font-semibold text-indigo-700 transition-colors hover:bg-indigo-50"
+                className="inline-flex min-h-11 items-center justify-center rounded-xl border-2 border-indigo-600 px-8 py-4 font-semibold text-indigo-700 transition-colors hover:bg-indigo-50"
               >
                 Explore Our Solutions
               </a>
@@ -83,7 +83,7 @@ export default function Hero() {
             <SceneFrame
               scene="core"
               label="A 3D AI core surrounded by a network of connected nodes, orbiting rings, and a security shield. It follows the pointer and pulses when clicked."
-              fallback={<LottiePlayer src="/animation/hero.json" />}
+              fallback={<ServiceVisual kind="core" />}
             />
           </div>
         </div>

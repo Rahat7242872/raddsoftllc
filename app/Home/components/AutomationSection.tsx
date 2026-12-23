@@ -16,7 +16,7 @@ export default function AutomationSection() {
             <p className="text-indigo-100 sm:text-lg">
               A lead, a support email, or an abandoned cart can start a workflow that runs on its own and calls in a person when it matters.
             </p>
-            <Link href="/services/ai-automation" className="mt-4 inline-flex items-center gap-2 font-semibold text-cyan-300 hover:text-white">
+            <Link href="/services/ai-automation" className="mt-2 inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-300 hover:text-white">
               Explore AI Automation <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>

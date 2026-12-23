@@ -27,7 +27,7 @@ export default function ServicePage({ content, visual, children }: ServicePagePr
       <JsonLd data={serviceSchema(name, seo.description, path)} />
       <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name, path }])} />
 
-      <main className="overflow-hidden bg-[#f8fafc] text-slate-800">
+      <main className="overflow-clip bg-[#f8fafc] text-slate-800">
         <section className="relative bg-linear-to-b from-indigo-50/80 via-slate-50/50 to-[#f8fafc] px-5 pb-16 pt-28 sm:pb-20 sm:pt-32 md:px-20 lg:pt-36">
           <div aria-hidden="true" className="absolute left-10 top-10 h-72 w-72 rounded-full bg-indigo-200/30 blur-[120px] md:h-96 md:w-96" />
           <div aria-hidden="true" className="absolute bottom-5 right-10 h-72 w-72 rounded-full bg-blue-200/30 blur-[120px] md:h-96 md:w-96" />
@@ -44,7 +44,7 @@ export default function ServicePage({ content, visual, children }: ServicePagePr
                 </span>
               </h1>
               <p className="max-w-lg text-base leading-relaxed text-slate-600 sm:text-lg">{content.intro}</p>
-              <div className="flex flex-wrap gap-4 pt-2">
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:gap-4">
                 <a
                   href="#quote"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-indigo-600 to-violet-600 px-8 py-4 font-semibold text-white shadow-lg shadow-indigo-500/20 transition-all duration-300 hover:-translate-y-0.5"
@@ -87,18 +87,20 @@ export default function ServicePage({ content, visual, children }: ServicePagePr
               <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 md:text-4xl">{capabilities.title}</h2>
               <p className="text-slate-600">{capabilities.description}</p>
             </div>
-            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="grid gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
               {capabilities.items.map(({ icon: Icon, title, description }, index) => {
                 const color = pastels[index % pastels.length];
                 return (
                   <li key={title}>
                     <Reveal delay={(index % 3) * 0.06} className="h-full">
-                      <div className={`h-full rounded-2xl border p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${color.card}`}>
-                        <div className={`mb-5 flex h-12 w-12 items-center justify-center rounded-xl shadow-sm ${color.icon}`}>
+                      <div className={`flex h-full gap-4 rounded-2xl border p-5 shadow-sm sm:block sm:p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl ${color.card}`}>
+                        <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm ${color.icon}`}>
                           <Icon size={24} aria-hidden="true" />
                         </div>
-                        <h3 className="mb-2 text-xl font-bold text-slate-800">{title}</h3>
-                        <p className="text-sm leading-relaxed text-slate-600">{description}</p>
+                        <div>
+                          <h3 className="text-lg font-bold text-slate-800 sm:mt-5 sm:text-xl">{title}</h3>
+                          <p className="mt-1 leading-relaxed text-slate-600 sm:mt-2">{description}</p>
+                        </div>
                       </div>
                     </Reveal>
                   </li>

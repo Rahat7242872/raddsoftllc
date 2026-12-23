@@ -14,10 +14,10 @@ export default function ServiceExtras({ content }: { content: ServiceExtrasConte
   const { process, deliverables, project, faqs, quote, formService } = content;
 
   return (
-    <div className="overflow-hidden bg-white text-slate-800">
+    <div className="overflow-clip bg-white text-slate-800">
       <JsonLd data={faqSchema(faqs)} />
 
-      <section className="border-t border-slate-200/60 px-6 py-20 md:px-20">
+      <section className="border-t border-slate-200/60 px-4 py-16 sm:px-6 sm:py-20 md:px-20">
         <div className="mx-auto max-w-7xl">
           <h2 className={`${headingClass} text-center`}>{process.title}</h2>
           <ol className="relative mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-6">
@@ -39,9 +39,9 @@ export default function ServiceExtras({ content }: { content: ServiceExtrasConte
         </div>
       </section>
 
-      <section className="border-t border-slate-200/60 bg-slate-50 px-6 py-20 md:px-20">
+      <section className="border-t border-slate-200/60 bg-slate-50 px-4 py-16 sm:px-6 sm:py-20 md:px-20">
         <div className={`mx-auto grid gap-8 ${project ? "max-w-6xl lg:grid-cols-2" : "max-w-4xl"}`}>
-          <Reveal className="rounded-3xl bg-linear-to-br from-slate-900 via-indigo-950 to-slate-950 p-8 text-white shadow-xl sm:p-10">
+          <Reveal className="self-start rounded-3xl bg-linear-to-br from-slate-900 via-indigo-950 to-slate-950 p-6 text-white shadow-xl sm:p-10 lg:sticky lg:top-28">
             <h2 className="text-2xl font-extrabold tracking-tight md:text-3xl">{deliverables.title}</h2>
             <ul className={`mt-8 grid gap-4 ${project ? "" : "sm:grid-cols-2"}`}>
               {deliverables.items.map((item) => (
@@ -60,7 +60,7 @@ export default function ServiceExtras({ content }: { content: ServiceExtrasConte
         </div>
       </section>
 
-      <section id="quote" className="border-t border-slate-200/60 px-6 py-20 md:px-20">
+      <section id="quote" className="border-t border-slate-200/60 px-4 py-16 sm:px-6 sm:py-20 md:px-20">
         <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
           <div>
             <h2 className={headingClass}>Common Questions</h2>
@@ -76,7 +76,7 @@ export default function ServiceExtras({ content }: { content: ServiceExtrasConte
               ))}
             </div>
           </div>
-          <div className="relative rounded-3xl border border-slate-100 bg-white p-6 shadow-2xl shadow-indigo-100 sm:p-10">
+          <div className="relative rounded-3xl border border-slate-100 bg-white p-5 shadow-2xl shadow-indigo-100 sm:p-10">
             <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">{quote.title}</h2>
             <p className="mb-7 mt-2 text-sm leading-relaxed text-slate-600">{quote.description}</p>
             <ConsultationForm service={formService} />

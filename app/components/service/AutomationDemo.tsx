@@ -72,7 +72,7 @@ export default function AutomationDemo() {
               type="button"
               aria-pressed={index === scenario}
               onClick={() => run(index)}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                 index === scenario ? "bg-white text-indigo-950" : "bg-white/10 text-indigo-100 hover:bg-white/20"
               }`}
             >
@@ -84,7 +84,7 @@ export default function AutomationDemo() {
           type="button"
           onClick={() => run(scenario)}
           disabled={!finished || Boolean(reduceMotion)}
-          className="inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-cyan-200 transition-opacity hover:text-white disabled:opacity-0"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold text-cyan-200 transition-opacity hover:text-white disabled:opacity-0"
         >
           <RotateCcw size={15} aria-hidden="true" /> Run again
         </button>

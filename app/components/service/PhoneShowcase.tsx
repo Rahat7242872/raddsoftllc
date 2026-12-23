@@ -73,7 +73,7 @@ export default function PhoneShowcase() {
               type="button"
               aria-pressed={index === selected}
               onClick={() => setSelected(index)}
-              className={`rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`min-h-11 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                 index === selected ? "bg-indigo-600 text-white" : "border border-slate-200 bg-white text-slate-700 hover:border-indigo-300"
               }`}
             >

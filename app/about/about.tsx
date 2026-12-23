@@ -1,207 +1,120 @@
-"use client";
-
 import Link from "next/link";
-import React from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight, MessageCircle, Code2, Rocket, ShieldCheck } from "lucide-react";
-import { serviceLinks, siteConfig } from "../lib/site";
+import { ArrowRight, Code2, MessageCircle, Rocket, ShieldCheck } from "lucide-react";
+import CtaBanner from "../Home/components/CtaBanner";
+import ProjectCard from "../components/service/ProjectCard";
+import Reveal from "../components/Reveal";
+import { projects } from "../lib/projects";
+import { serviceGroups, serviceLinks, siteConfig, whatsappUrl } from "../lib/site";
 
 const stats = [
   { value: siteConfig.stats.satisfaction, label: "Client Satisfaction" },
   { value: siteConfig.stats.projects, label: "Projects Delivered" },
   { value: siteConfig.stats.support, label: "WhatsApp Support" },
-  { value: String(serviceLinks.length), label: "Core Services" },
+  { value: String(serviceLinks.length), label: "Services" },
 ];
 
-const pillars = [
-  {
-    title: "Technical Excellence",
-    description: "We don't just write code; we craft optimized, high-performance web solutions and scalable infrastructures using modern frameworks.",
-    icon: Code2,
-  },
-  {
-    title: "Data-Driven Strategy",
-    description: "Every campaign and design architecture we construct is backed by dynamic attribution, consumer metrics, and growth pipelines.",
-    icon: Rocket,
-  },
-  {
-    title: "Uncompromising Quality",
-    description: "From premium typography layouts to enterprise-grade cloud systems, precision and security anchor every single deploy.",
-    icon: ShieldCheck,
-  },
+const principles = [
+  { title: "Build it properly", description: "Clean code and tested releases, so your product is easy to change later.", icon: Code2, color: "bg-blue-600" },
+  { title: "Measure before guessing", description: "Campaigns and designs are judged by what people do, and adjusted when the numbers say so.", icon: Rocket, color: "bg-violet-600" },
+  { title: "Protect it from the start", description: "Security and backups are part of the plan, not an extra you hear about after a problem.", icon: ShieldCheck, color: "bg-cyan-700" },
 ];
 
 export default function AboutClient() {
-  // ✅ হোয়াটসঅ্যাপ কনফিগারেশন
-  const whatsappNumber = "13322329769";
-  const whatsappMessage = encodeURIComponent("Hello Raddsoft LLC, I would like to know more about your company and core capabilities.");
-  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
-
   return (
-    <main className="bg-slate-50 text-slate-900 overflow-hidden">
-      {/* Hero Section */}
-      <section className="relative bg-linear-to-br from-indigo-50 via-white to-blue-50 pt-28 pb-16 sm:pt-32 sm:pb-20 lg:pt-40 lg:pb-32 px-5 md:px-20 border-b border-slate-100">
-        <div className="max-w-5xl mx-auto text-center space-y-8">
-          <motion.span 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-xs font-bold tracking-widest uppercase text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full inline-block"
-          >
-            Who We Are
-          </motion.span>
-          
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight"
-          >
-            Engineering High-Performance <br />
-            <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-600 to-violet-600">
-              Digital Solutions
-            </span>
-          </motion.h1>
-          
-          <motion.p 
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg md:text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed"
-          >
-            At Raddsoft LLC, we fuse scalable technical architecture with advanced growth marketing strategy. We construct fluid web ecosystems, intelligent software platforms, and direct-response systems designed explicitly to elevate brand value.
-          </motion.p>
-
-          {/* Action Buttons */}
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-4 pt-4"
-          >
-            <Link
-              href="/services/web-development"
-              className="inline-flex items-center justify-center px-8 py-4 rounded-xl text-white font-semibold bg-linear-to-r from-indigo-600 to-violet-600 hover:opacity-95 shadow-lg hover:shadow-indigo-200 transition-all duration-300"
-            >
-              Explore Capabilities
-            </Link>
-
-            {/* WhatsApp Integration */}
-            <motion.a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              whileHover={{ scale: 1.03 }}
-              whileTap={{ scale: 0.98 }}
-              animate={{
-                boxShadow: ["0 0 0 0 rgba(34, 197, 94, 0.4)", "0 0 0 12px rgba(34, 197, 94, 0)"]
-              }}
-              transition={{
-                boxShadow: { repeat: Infinity, duration: 2, ease: "easeInOut" }
-              }}
-              className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-xl text-emerald-700 font-semibold bg-emerald-50 border border-emerald-200 hover:bg-emerald-100/80 transition-all duration-300 cursor-pointer"
-            >
-              <MessageCircle size={18} className="fill-emerald-600 text-emerald-600 animate-pulse" />
-              <span>Free Consultation</span>
-            </motion.a>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Stats Section */}
-      <section className="py-16 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-6 md:px-20">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((stat, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: index * 0.05 }}
+    <main className="overflow-clip bg-white text-slate-900">
+      <section className="relative bg-linear-to-br from-blue-50 via-white to-indigo-50 px-5 pb-16 pt-28 sm:pb-24 sm:pt-36 md:px-10">
+        <div aria-hidden="true" className="absolute -left-20 top-20 h-80 w-80 rounded-full bg-blue-200/40 blur-3xl" />
+        <div aria-hidden="true" className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-violet-200/40 blur-3xl" />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <div className="animate-fade-up">
+            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl md:text-6xl">
+              We Build the Digital Side of{" "}
+              <span className="bg-linear-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">Growing Businesses</span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
+              Raddsoft LLC helps companies launch, automate, market, and protect what they do online. We also build and run products of our own, so we know both sides of the work.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/#services" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-7 py-3.5 font-semibold text-white shadow-lg shadow-indigo-200 transition-transform hover:-translate-y-0.5">
+                See Our Services <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <a
+                href={whatsappUrl("Hello Raddsoft LLC, I would like to know more about your company.")}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-7 py-3.5 font-semibold text-emerald-800 hover:bg-emerald-100"
               >
-                <div className="text-3xl md:text-5xl font-extrabold text-indigo-600 mb-2">{stat.value}</div>
-                <div className="text-sm text-slate-500 font-medium">{stat.label}</div>
-              </motion.div>
+                <MessageCircle size={18} aria-hidden="true" /> Talk to Us
+              </a>
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            {serviceGroups.map((group, index) => (
+              <div
+                key={group.title}
+                className={`rounded-3xl border border-white bg-white/75 p-5 shadow-xl shadow-indigo-100 backdrop-blur-xl sm:p-6 ${["lg:mr-16", "lg:mx-8", "lg:ml-16"][index]}`}
+              >
+                <h2 className="font-bold text-indigo-700">{group.title}</h2>
+                <ul className="mt-3 flex flex-wrap gap-2">
+                  {group.links.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className="inline-flex min-h-10 items-center rounded-xl bg-indigo-50 px-3.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-indigo-600 hover:text-white">
+                        {link.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Core Values / Architectural Pillars Section */}
-      <section className="py-24 px-6 md:px-20 bg-slate-50">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-            <span className="text-xs font-bold tracking-widest uppercase text-indigo-600 bg-indigo-50 px-3 py-1.5 rounded-full">
-              Our Core Architecture
-            </span>
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-              The Principles That Drive Our Work
-            </h2>
-            <p className="text-slate-500">
-              We eliminate traditional agency overhead to build fast, metrics-driven software components and deployment layouts.
-            </p>
-          </div>
-
-          <div className="grid gap-8 lg:grid-cols-3 md:grid-cols-1">
-            {pillars.map((pillar, index) => {
-              const IconComponent = pillar.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: index * 0.1 }}
-                  className="bg-white border border-slate-100 rounded-2xl p-8 hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 text-left flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="h-12 w-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-6">
-                      <IconComponent size={22} />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-800 mb-3">{pillar.title}</h3>
-                    <p className="text-slate-600 text-sm leading-relaxed mb-6">{pillar.description}</p>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="py-24 px-6 md:px-20 bg-white border-t border-slate-100">
-        <div className="max-w-5xl mx-auto bg-linear-to-r from-indigo-900 to-violet-950 rounded-3xl p-8 md:p-16 text-center text-white relative overflow-hidden shadow-2xl">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-          <div className="absolute bottom-0 left-0 w-64 h-64 bg-violet-500/10 rounded-full blur-3xl -ml-20 -mb-20"></div>
-          
-          <div className="relative z-10 space-y-6 max-w-2xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">
-              Ready to Build Something Great?
-            </h2>
-            <p className="text-indigo-200 text-sm md:text-base leading-relaxed">
-              Let&apos;s map out your project. Message our team on WhatsApp or request a free project review today.
-            </p>
-            <div className="pt-4 flex flex-wrap justify-center gap-4">
-              <Link
-                href="/contact"
-                className="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-white text-indigo-950 font-bold hover:bg-slate-50 shadow-md transition-all duration-200 group"
-              >
-                Request a Free Review
-                <ArrowUpRight size={16} className="ml-1 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 font-bold text-white transition-colors duration-200"
-              >
-                <MessageCircle size={18} className="fill-white" />
-                Chat on WhatsApp
-              </a>
+      <section className="bg-linear-to-r from-slate-900 via-indigo-950 to-slate-900 px-5 py-12 text-white md:px-10">
+        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-8 lg:grid-cols-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse">
+              <dt className="mt-1 text-indigo-200">{stat.label}</dt>
+              <dd className="text-4xl font-extrabold text-cyan-300 sm:text-5xl">{stat.value}</dd>
             </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="px-5 py-16 sm:py-24 md:px-10">
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.5fr]">
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl lg:sticky lg:top-32 lg:self-start">Three Habits Behind Our Work</h2>
+          <ul className="space-y-4">
+            {principles.map(({ title, description, icon: Icon, color }, index) => (
+              <li key={title}>
+                <Reveal delay={index * 0.08}>
+                  <div className="flex flex-col gap-5 rounded-3xl border border-slate-200 bg-slate-50 p-6 transition-colors hover:border-indigo-300 sm:flex-row sm:items-center sm:p-8">
+                    <span className={`grid h-14 w-14 shrink-0 place-items-center rounded-2xl text-white ${color}`}><Icon size={26} aria-hidden="true" /></span>
+                    <div>
+                      <h3 className="text-xl font-bold">{title}</h3>
+                      <p className="mt-1.5 leading-relaxed text-slate-600">{description}</p>
+                    </div>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="border-t border-slate-200/60 bg-slate-50 px-5 py-16 sm:py-24 md:px-10">
+        <div className="mx-auto max-w-7xl">
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Products From Our Team</h2>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {[projects.nezopay, projects.scanner].map((project) => <ProjectCard key={project.name} project={project} />)}
           </div>
         </div>
       </section>
+
+      <div className="pt-16 sm:pt-24">
+        <CtaBanner title="Tell Us What You Are Building" description="Share the idea, the problem, or the deadline. We will reply with honest next steps." />
+      </div>
     </main>
   );
 }

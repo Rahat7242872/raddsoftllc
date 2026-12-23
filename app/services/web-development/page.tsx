@@ -1,42 +1,17 @@
 import type { Metadata } from "next";
-import WebDevelopment from "./web";
-import JsonLd from "../../components/JsonLd";
-import ServiceExtras from "../../components/service/ServiceExtras";
-import { breadcrumbSchema, createMetadata, serviceSchema } from "../../lib/seo";
-import { webExtras } from "../../lib/service-content";
+import LayerStack from "../../components/service/LayerStack";
+import ProjectShowcase from "../../components/service/ProjectShowcase";
+import ResponsivePreview from "../../components/service/ResponsivePreview";
+import ServicePage, { serviceMetadata } from "../../components/service/ServicePage";
+import { webDevelopment } from "../../lib/core-services";
 
-const title = "Web Design & Development Services";
-const description =
-  "Custom business websites, ecommerce stores, and web applications built with React, Next.js, and Tailwind CSS. Fast, responsive, and SEO-ready.";
-const path = "/services/web-development";
+export const metadata: Metadata = serviceMetadata(webDevelopment);
 
-export const metadata: Metadata = createMetadata({
-  title,
-  description,
-  path,
-  keywords: [
-    "web development company",
-    "Next.js developer",
-    "React developer",
-    "ecommerce website",
-    "custom web application",
-    "website redesign",
-    "fintech web app development",
-  ],
-});
-
-export default function Web() {
+export default function WebDevelopmentPage() {
   return (
-    <>
-      <JsonLd data={serviceSchema(title, description, path)} />
-      <JsonLd
-        data={breadcrumbSchema([
-          { name: "Home", path: "/" },
-          { name: "Web Development", path },
-        ])}
-      />
-      <WebDevelopment />
-      <ServiceExtras content={webExtras} />
-    </>
+    <ServicePage content={webDevelopment} visual={<LayerStack kind="web" />}>
+      <ResponsivePreview />
+      <ProjectShowcase />
+    </ServicePage>
   );
 }

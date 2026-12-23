@@ -40,7 +40,7 @@ export default function TechEcosystem() {
           type="button"
           onClick={() => setPaused((value) => !value)}
           aria-label={paused ? "Play the scrolling list" : "Pause the scrolling list"}
-          className="rounded-lg p-2.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-700 motion-reduce:hidden"
+          className="rounded-lg p-3.5 text-slate-500 hover:bg-slate-100 hover:text-indigo-700 motion-reduce:hidden"
         >
           {paused ? <Play size={16} /> : <Pause size={16} />}
         </button>

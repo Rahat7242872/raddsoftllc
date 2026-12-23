@@ -1,149 +1,108 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Clock, Mail, MapPin, Phone } from "lucide-react";
-import { FaFacebookF } from "react-icons/fa";
+import { FaFacebookF, FaWhatsapp } from "react-icons/fa";
 import ConsultationForm from "../components/ConsultationForm";
-import { siteConfig } from "../lib/site";
+import { siteConfig, whatsappUrl } from "../lib/site";
+import CopyButton from "./CopyButton";
 
-export default function ContactClient() {
-  const { address } = siteConfig;
+const nextSteps = [
+  { title: "You send the message", description: "The form opens WhatsApp with everything filled in." },
+  { title: "We ask a few questions", description: "Goals, budget, and timing, so we quote the right thing." },
+  { title: "You get a clear plan", description: "Scope, price, and next steps in writing." },
+];
 
-  const contactItems = [
-    {
-      icon: Mail,
-      title: "Email",
-      content: (
-        <a href={`mailto:${siteConfig.email}`} className="break-all hover:text-white">
-          {siteConfig.email}
-        </a>
-      ),
-    },
-    {
-      icon: Phone,
-      title: "Phone",
-      content: (
-        <a href={siteConfig.phoneHref} className="hover:text-white">
-          {siteConfig.phoneDisplay}
-        </a>
-      ),
-    },
-    ...(siteConfig.social.facebook
-      ? [
-          {
-            icon: FaFacebookF,
-            title: "Facebook",
-            content: (
-              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-white">
-                Visit our Facebook page
-              </a>
-            ),
-          },
-        ]
-      : []),
-    {
-      icon: MapPin,
-      title: "Address",
-      content: (
-        <address className="not-italic">
-          {address.street}
-          <br />
-          {address.city}, {address.region} {address.postalCode}
-        </address>
-      ),
-    },
-    {
-      icon: Clock,
-      title: "Business Hours",
-      content: (
-        <>
-          Monday - Friday
-          <br />
-          9:00 AM - 6:00 PM
-        </>
-      ),
-    },
+export default function ContactPageContent() {
+  const { address, social } = siteConfig;
+  const channels = [
+    { icon: Mail, title: "Email", href: `mailto:${siteConfig.email}`, text: siteConfig.email, color: "bg-blue-600" },
+    { icon: Phone, title: "Phone", href: siteConfig.phoneHref, text: siteConfig.phoneDisplay, color: "bg-violet-600" },
   ];
 
   return (
-    <main className="relative overflow-hidden bg-slate-50 px-4 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36">
-      <div aria-hidden="true" className="absolute left-0 top-0 h-96 w-96 rounded-full bg-blue-500/20 blur-3xl" />
-      <div aria-hidden="true" className="absolute bottom-0 right-0 h-96 w-96 rounded-full bg-indigo-400/20 blur-3xl" />
+    <main className="relative overflow-hidden bg-linear-to-b from-blue-50 via-white to-indigo-50 px-4 pb-16 pt-28 sm:px-6 sm:pb-24 sm:pt-36">
+      <div aria-hidden="true" className="absolute -left-20 top-10 h-96 w-96 rounded-full bg-blue-300/25 blur-3xl" />
+      <div aria-hidden="true" className="absolute -right-20 top-1/2 h-96 w-96 rounded-full bg-violet-300/25 blur-3xl" />
 
-      <div className="relative z-10 mx-auto max-w-7xl">
-        <div className="mx-auto mb-12 max-w-4xl animate-fade-up text-center sm:mb-16">
-          <span className="inline-flex rounded-full bg-indigo-100 px-4 py-2 text-xs font-semibold text-indigo-700 sm:text-sm">
-            CONTACT RADDSOFT LLC
-          </span>
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
-            Let&apos;s Build Your Next
-            <span className="block bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text pb-1 text-transparent">
-              Digital Success Story
+      <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-16">
+        <div>
+          <div className="animate-fade-up">
+            <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
+              Let&apos;s Talk About{" "}
+              <span className="bg-linear-to-r from-blue-600 to-violet-600 bg-clip-text text-transparent">Your Project</span>
+            </h1>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-slate-600">
+              A sentence or two is enough to begin. Choose whichever way of reaching us is easiest.
+            </p>
+          </div>
+
+          <a
+            href={whatsappUrl("Hello Raddsoft LLC, I have a question.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 flex items-center gap-4 rounded-3xl bg-linear-to-r from-emerald-600 to-teal-700 p-5 text-white shadow-xl shadow-emerald-200 transition-transform hover:-translate-y-0.5"
+          >
+            <span className="grid h-13 w-13 shrink-0 place-items-center rounded-2xl bg-white/20"><FaWhatsapp size={28} aria-hidden="true" /></span>
+            <span>
+              <span className="block text-lg font-bold">Chat on WhatsApp</span>
+              <span className="block text-emerald-50">Usually the simplest way to start</span>
             </span>
-          </h1>
-          <p className="mt-5 text-base text-slate-600 sm:text-lg">
-            AI automation, digital marketing, cybersecurity, web and mobile development, and USA business setup.
-          </p>
+          </a>
+
+          <ul className="mt-4 space-y-3">
+            {channels.map(({ icon: Icon, title, href, text, color }) => (
+              <li key={title} className="flex items-center gap-4 rounded-2xl border border-white bg-white/80 p-3 pl-4 shadow-sm backdrop-blur">
+                <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl text-white ${color}`}><Icon size={20} aria-hidden="true" /></span>
+                <a href={href} className="min-w-0 flex-1 py-1 hover:text-indigo-700">
+                  <span className="block text-sm text-slate-600">{title}</span>
+                  <span className="block break-words font-semibold text-slate-900">{text}</span>
+                </a>
+                <CopyButton value={text} label={`Copy ${title.toLowerCase()}`} />
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 grid gap-5 text-slate-700 sm:grid-cols-2">
+            <div className="flex gap-3">
+              <MapPin size={20} className="mt-0.5 shrink-0 text-indigo-600" aria-hidden="true" />
+              <address className="not-italic">
+                {address.street}
+                <br />
+                {address.city}, {address.region} {address.postalCode}
+              </address>
+            </div>
+            <div className="flex gap-3">
+              <Clock size={20} className="mt-0.5 shrink-0 text-indigo-600" aria-hidden="true" />
+              <p>
+                Monday - Friday
+                <br />
+                9:00 AM - 6:00 PM
+              </p>
+            </div>
+            {social.facebook && (
+              <a href={social.facebook} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-3 font-semibold text-indigo-700 hover:text-indigo-900">
+                <FaFacebookF size={18} aria-hidden="true" /> Visit our Facebook page
+              </a>
+            )}
+          </div>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-5 lg:gap-10">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-2"
-          >
-            <div className="h-full rounded-3xl bg-linear-to-br from-blue-600 to-indigo-700 p-6 text-white shadow-2xl sm:p-10">
-              <h2 className="mb-3 text-2xl font-bold sm:text-3xl">Get In Touch</h2>
-              <p className="mb-8 text-blue-100 sm:mb-10">
-                We&apos;re here to help you launch and grow your business globally.
-              </p>
-
-              <div className="space-y-6 sm:space-y-8">
-                {contactItems.map((item) => {
-                  const Icon = item.icon;
-                  return (
-                    <div key={item.title} className="flex gap-4">
-                      <Icon className="h-6 w-6 shrink-0" aria-hidden="true" />
-                      <div className="min-w-0">
-                        <h3 className="font-semibold">{item.title}</h3>
-                        <div className="text-blue-100">{item.content}</div>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="mt-10 grid grid-cols-2 gap-4">
-                <div className="rounded-2xl bg-white/10 p-4 backdrop-blur sm:p-5">
-                  <p className="text-2xl font-bold">{siteConfig.stats.clients}</p>
-                  <p className="text-sm text-blue-100">Clients Served</p>
-                </div>
-                <div className="rounded-2xl bg-white/10 p-4 backdrop-blur sm:p-5">
-                  <p className="text-2xl font-bold">{siteConfig.stats.support}</p>
-                  <p className="text-sm text-blue-100">WhatsApp Support</p>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="lg:col-span-3"
-          >
-            <div className="relative h-full rounded-3xl bg-white p-6 shadow-2xl sm:p-10">
-              <h2 className="mb-2 text-2xl font-bold text-slate-900 sm:text-3xl">Send Us A Message</h2>
-              <p className="mb-7 text-sm text-slate-600">
-                Your message opens in WhatsApp, ready to send to our team.
-              </p>
-
-              <ConsultationForm />
-            </div>
-          </motion.div>
+        <div className="relative self-start rounded-3xl border border-white bg-white p-5 shadow-2xl shadow-indigo-200/70 sm:p-10">
+          <h2 className="text-2xl font-bold text-slate-900 sm:text-3xl">Send Us a Message</h2>
+          <p className="mb-7 mt-2 text-slate-600">It opens in WhatsApp, ready for you to send.</p>
+          <ConsultationForm />
         </div>
       </div>
+
+      <section className="relative mx-auto mt-16 max-w-7xl rounded-3xl bg-linear-to-br from-slate-900 via-indigo-950 to-slate-950 p-7 text-white sm:mt-24 sm:p-12">
+        <h2 className="text-2xl font-extrabold sm:text-3xl">What Happens Next</h2>
+        <ol className="mt-8 grid gap-8 md:grid-cols-3">
+          {nextSteps.map((step, index) => (
+            <li key={step.title} className="border-l-2 border-cyan-300 pl-5">
+              <h3 className="text-lg font-bold"><span className="text-cyan-300">{index + 1}.</span> {step.title}</h3>
+              <p className="mt-1.5 text-indigo-100">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
     </main>
   );
 }

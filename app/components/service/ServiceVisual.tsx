@@ -1,4 +1,4 @@
-export type VisualKind = "marketing" | "automation" | "security" | "mobile" | "agent" | "commerce" | "design" | "cloud";
+export type VisualKind = "marketing" | "automation" | "security" | "mobile" | "agent" | "commerce" | "design" | "cloud" | "business" | "web" | "software" | "social" | "core";
 
 const flow = "animate-dash [stroke-dasharray:4_6]";
 
@@ -190,7 +190,111 @@ function CloudVisual() {
   );
 }
 
-const visuals = { marketing: Marketing, automation: Automation, security: Security, mobile: Mobile, agent: Agent, commerce: Commerce, design: Design, cloud: CloudVisual };
+function Business() {
+  return (
+    <>
+      <circle cx="100" cy="100" r="80" fill="#dbeafe" opacity=".7" />
+      <path d="M44 154V92l56-34 56 34v62Z" fill="#fff" stroke="#bfdbfe" strokeWidth="2" />
+      <path d="M36 94 100 54l64 40Z" fill="#1d4ed8" />
+      {[58, 84, 110, 136].map((x) => (
+        <rect key={x} x={x - 4} y="100" width="12" height="42" rx="3" fill="#93c5fd" />
+      ))}
+      <rect x="38" y="142" width="124" height="14" rx="5" fill="#1e3a8a" />
+      <path d="M100 54V24" stroke="#1e1b4b" strokeWidth="3" strokeLinecap="round" />
+      <path d="M101 25c12-6 18 6 32 0v18c-14 6-20-6-32 0Z" fill="#f43f5e" />
+      <g className="animate-float">
+        <rect x="122" y="112" width="56" height="66" rx="10" fill="#fff" stroke="#c7d2fe" strokeWidth="2" />
+        <path d="M133 128h34M133 138h24" stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="158" cy="159" r="11" fill="#10b981" />
+        <path d="m153 159 4 4 7-8" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+}
+
+function Web() {
+  return (
+    <>
+      <rect x="22" y="38" width="144" height="112" rx="14" fill="#fff" stroke="#fecdd3" strokeWidth="2" />
+      <path d="M22 60V52a14 14 0 0 1 14-14h116a14 14 0 0 1 14 14v8Z" fill="#1e1b4b" />
+      <circle cx="36" cy="49" r="3.500" fill="#f43f5e" />
+      <circle cx="47" cy="49" r="3.500" fill="#fbbf24" />
+      <circle cx="58" cy="49" r="3.500" fill="#34d399" />
+      <rect x="34" y="72" width="62" height="40" rx="8" fill="#4f46e5" />
+      <path d="M106 78h48M106 90h34" stroke="#cbd5e1" strokeWidth="6" strokeLinecap="round" />
+      <rect x="106" y="100" width="30" height="12" rx="6" fill="#06b6d4" />
+      <path d="M34 126h120M34 138h84" stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
+      <g className="animate-float">
+        <rect x="112" y="118" width="70" height="48" rx="12" fill="#4338ca" />
+        <path d="m134 132-10 10 10 10M160 132l10 10-10 10M151 128l-8 28" fill="none" stroke="#c7d2fe" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+}
+
+function Software() {
+  return (
+    <>
+      <path d="m100 128 74 30-74 30-74-30Z" fill="#1e1b4b" />
+      <path d="M100 118v40" stroke="#67e8f9" strokeWidth="3" className={flow} />
+      <path d="m100 88 74 30-74 30-74-30Z" fill="#7c3aed" opacity=".92" />
+      <path d="M62 118h76" stroke="#ddd6fe" strokeWidth="5" strokeLinecap="round" className={flow} />
+      <g className="animate-float">
+        <path d="m100 36 74 32-74 32-74-32Z" fill="#fff" stroke="#fcd34d" strokeWidth="2" />
+        <path d="m100 48 24 10-24 11-24-11Z" fill="#4f46e5" />
+        <path d="m130 63 18 7-24 11-18-8Z" fill="#fbbf24" />
+        <path d="m69 63-18 7 24 11 18-8Z" fill="#06b6d4" />
+      </g>
+    </>
+  );
+}
+
+function Social() {
+  return (
+    <>
+      <circle cx="96" cy="106" r="72" fill="#ede9fe" />
+      <path d="M58 92h24l48-28v84l-48-28H58a14 14 0 0 1 0-28Z" fill="#7c3aed" />
+      <path d="M82 92l48-28v84l-48-28Z" fill="#4f46e5" />
+      <path d="M66 120h20l6 34H76Z" fill="#1e1b4b" />
+      <path d="M144 88c8 10 8 26 0 36M156 76c15 18 15 42 0 60" fill="none" stroke="#a78bfa" strokeWidth="5" strokeLinecap="round" className="animate-pulse" />
+      <g className="animate-float">
+        <rect x="120" y="24" width="56" height="34" rx="13" fill="#f43f5e" />
+        <path d="M148 50c-9-6-12-10-9-14 3-3 7-2 9 1 2-3 6-4 9-1 3 4 0 8-9 14Z" fill="#fff" />
+      </g>
+      <g className="animate-float" style={{ animationDelay: "-2s" }}>
+        <circle cx="42" cy="54" r="19" fill="#06b6d4" />
+        <path d="m34 58 6-7 5 4 7-9" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+}
+
+function Core() {
+  return (
+    <>
+      <circle cx="100" cy="100" r="78" fill="#e0e7ff" opacity=".7" />
+      <g fill="none" strokeWidth="1.5">
+        <ellipse cx="100" cy="100" rx="90" ry="32" stroke="#93c5fd" transform="rotate(-24 100 100)" />
+        <ellipse cx="100" cy="100" rx="90" ry="32" stroke="#c4b5fd" transform="rotate(38 100 100)" />
+        <path d="M100 38 154 69v62l-54 31-54-31V69Zm0 0v124M46 69l108 62M154 69 46 131" stroke="#818cf8" className={flow} />
+      </g>
+      <g className="origin-center animate-orbit">
+        {[0, 60, 120, 180, 240, 300].map((angle, i) => (
+          <circle key={angle} cx="100" cy="38" r={i % 2 ? 4 : 5.5} fill={["#2563eb", "#06b6d4", "#7c3aed"][i % 3]} transform={`rotate(${angle} 100 100)`} />
+        ))}
+      </g>
+      <circle cx="100" cy="100" r="33" fill="#3730a3" />
+      <path d="M70 86c18-14 34 10 60 0M67 100c22-12 40 12 66 0M71 114c18-10 36 10 58 0" fill="none" stroke="#67e8f9" strokeWidth="4" strokeLinecap="round" opacity=".8" className={flow} />
+      <circle cx="88" cy="83" r="8" fill="#fff" opacity=".35" />
+      <g className="animate-float">
+        <path d="M156 126c7 5 13 7 21 8 1 20-6 36-21 45-15-9-22-25-21-45 8-1 14-3 21-8Z" fill="#2563eb" stroke="#fff" strokeWidth="2" />
+        <path d="m147 152 7 7 12-13" fill="none" stroke="#fff" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+    </>
+  );
+}
+
+const visuals = { marketing: Marketing, automation: Automation, security: Security, mobile: Mobile, agent: Agent, commerce: Commerce, design: Design, cloud: CloudVisual, business: Business, web: Web, software: Software, social: Social, core: Core };
 
 /** Decorative animated illustration. Global CSS stops the motion for reduced-motion visitors. */
 export default function ServiceVisual({ kind }: { kind: VisualKind }) {
