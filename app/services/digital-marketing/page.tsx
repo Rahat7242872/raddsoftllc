@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import DigitalMarketing from "./digital";
 import JsonLd from "../../components/JsonLd";
+import ServiceExtras from "../../components/service/ServiceExtras";
 import { breadcrumbSchema, createMetadata, serviceSchema } from "../../lib/seo";
+import { digitalExtras } from "../../lib/service-content";
 
 const title = "Digital Marketing, SEO & Paid Ads";
 const description =
@@ -32,6 +34,7 @@ export default function Digital() {
         ])}
       />
       <DigitalMarketing />
+      <ServiceExtras content={digitalExtras} />
     </>
   );
 }

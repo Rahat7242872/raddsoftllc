@@ -8,6 +8,57 @@
   --animate-fade-in: fade-in 0.2s ease-out;
   --animate-fade-up: fade-up 0.7s ease-out both;
 
+  --animate-marquee: marquee 45s linear infinite;
+  --animate-dash: dash 1.6s linear infinite;
+  --animate-float: float 5s ease-in-out infinite;
+  --animate-orbit: orbit 14s linear infinite;
+
+  --animate-blink: blink 4s ease-in-out infinite;
+  --animate-aurora: orbit 9s linear infinite;
+
+  --animate-travel: travel 5s ease-in-out infinite;
+
+  @keyframes travel {
+    to {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    92%,
+    100% {
+      transform: scaleY(1);
+    }
+    96% {
+      transform: scaleY(0.1);
+    }
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -20;
+    }
+  }
+
+  @keyframes float {
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes orbit {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
   @keyframes fade-in {
     from {
       opacity: 0;
