@@ -4,8 +4,81 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import LottiePlayer from "../../components/LottiePlayer";
+import Tilt from "../../components/Tilt";
+import ServiceVisual, { type VisualKind } from "../../components/service/ServiceVisual";
 
-const services = [
+type Service = {
+  title: string;
+  description: string;
+  bgColor: string;
+  link: string;
+} & ({ animation: string } | { visual: VisualKind });
+
+const services: Service[] = [
+  {
+    title: "AI Digital Marketing",
+    description:
+      "SEO, AI search visibility, content, and paid ads planned and measured together.",
+    visual: "marketing",
+    bgColor: "bg-indigo-50 hover:border-indigo-300",
+    link: "/services/ai-digital-marketing",
+  },
+  {
+    title: "AI Automation",
+    description:
+      "n8n workflows, chatbots, and CRM connections that take repetitive work off your team.",
+    visual: "automation",
+    bgColor: "bg-emerald-50 hover:border-emerald-300",
+    link: "/services/ai-automation",
+  },
+  {
+    title: "Cybersecurity",
+    description:
+      "Audits, hardening, malware cleanup, and authorized testing for sites, servers, and APIs.",
+    visual: "security",
+    bgColor: "bg-sky-50 hover:border-sky-300",
+    link: "/services/cybersecurity",
+  },
+  {
+    title: "Mobile App Development",
+    description:
+      "iOS and Android apps with the backend, admin panel, and store launch included.",
+    visual: "mobile",
+    bgColor: "bg-cyan-50 hover:border-cyan-300",
+    link: "/services/mobile-app-development",
+  },
+  {
+    title: "AI Agents & Assistants",
+    description:
+      "Assistants that answer from your documents and take approved actions in your tools.",
+    visual: "agent",
+    bgColor: "bg-purple-50 hover:border-purple-300",
+    link: "/services/ai-agents",
+  },
+  {
+    title: "E-commerce Development",
+    description:
+      "Online stores with quick checkout, local payments, and simple order management.",
+    visual: "commerce",
+    bgColor: "bg-blue-50 hover:border-blue-300",
+    link: "/services/ecommerce-development",
+  },
+  {
+    title: "UI/UX Design",
+    description:
+      "Research, prototypes, and polished interfaces that people understand right away.",
+    visual: "design",
+    bgColor: "bg-pink-50 hover:border-pink-300",
+    link: "/services/ui-ux-design",
+  },
+  {
+    title: "Cloud & DevOps",
+    description:
+      "Hosting, automatic deployments, and monitoring that keep your product running.",
+    visual: "cloud",
+    bgColor: "bg-indigo-50 hover:border-indigo-300",
+    link: "/services/cloud-devops",
+  },
   {
     title: "USA Business Setup",
     description:
@@ -50,7 +123,7 @@ export default function ServicesSection() {
           </span>
           <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">Our Services</h2>
           <p className="mt-4 text-slate-600 sm:text-lg">
-            One team for setting up your company, building your product, and bringing in customers.
+            One team to automate your work, protect your systems, build your product, and bring in customers.
           </p>
         </div>
 
@@ -61,22 +134,24 @@ export default function ServicesSection() {
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: index * 0.08 }}
+              transition={{ duration: 0.45, delay: (index % 4) * 0.08 }}
             >
+              <Tilt className="h-full">
               <Link
                 href={service.link}
                 className={`group flex h-full flex-col items-center rounded-3xl border border-transparent p-6 text-center shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl sm:p-8 ${service.bgColor}`}
               >
                 <div className="mb-4 w-36 sm:w-40">
-                  <LottiePlayer src={service.animation} />
+                  {"visual" in service ? <ServiceVisual kind={service.visual} /> : <LottiePlayer src={service.animation} />}
                 </div>
                 <h3 className="mb-2 text-lg font-bold sm:text-xl">{service.title}</h3>
                 <p className="mb-6 text-sm leading-relaxed text-slate-700 sm:text-base">{service.description}</p>
                 <span className="mt-auto inline-flex items-center gap-2 font-semibold text-indigo-700">
-                  Get Started
+                  Learn More
                   <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                 </span>
               </Link>
+              </Tilt>
             </motion.div>
           ))}
         </div>

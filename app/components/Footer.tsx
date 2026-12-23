@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { FaFacebookF, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { IoLocationSharp } from "react-icons/io5";
 import { MdEmail } from "react-icons/md";
 import { serviceLinks, siteConfig, whatsappUrl } from "../lib/site";
@@ -19,8 +19,7 @@ export default function Footer() {
             <span className="bg-linear-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">LLC</span>
           </h2>
           <p className="text-sm leading-relaxed text-slate-400">
-            Helping founders launch US companies and grow them with modern websites, custom software, and
-            performance marketing.
+            {siteConfig.tagline} AI automation, marketing, cybersecurity, software, and US company formation from one team.
           </p>
           <a
             href={whatsappUrl("Hello Raddsoft LLC, I would like to discuss a project.")}
@@ -30,6 +29,16 @@ export default function Footer() {
           >
             <FaWhatsapp size={16} /> Chat on WhatsApp
           </a>
+          {siteConfig.social.facebook && (
+            <a
+              href={siteConfig.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="ml-3 inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold transition-colors hover:bg-blue-500"
+            >
+              <FaFacebookF size={15} /> Facebook
+            </a>
+          )}
         </div>
 
         <div>
@@ -54,8 +63,13 @@ export default function Footer() {
               </Link>
             </li>
             <li>
-              <Link href="/services/web-development#projects" className={linkClass}>
+              <Link href="/#portfolio" className={linkClass}>
                 Featured Projects
+              </Link>
+            </li>
+            <li>
+              <Link href="/#industries" className={linkClass}>
+                Industries
               </Link>
             </li>
             <li>

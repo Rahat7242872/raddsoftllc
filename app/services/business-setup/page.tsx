@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import BusinessSetup from "./business-setup";
 import JsonLd from "../../components/JsonLd";
+import ServiceExtras from "../../components/service/ServiceExtras";
 import { breadcrumbSchema, createMetadata, serviceSchema } from "../../lib/seo";
+import { businessExtras } from "../../lib/service-content";
 
 const title = "USA LLC Formation & Business Setup";
 const description =
@@ -33,6 +35,7 @@ export default function Business() {
         ])}
       />
       <BusinessSetup />
+      <ServiceExtras content={businessExtras} />
     </>
   );
 }

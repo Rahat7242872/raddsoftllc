@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import SoftwareDevelopmentPage from "./software";
 import JsonLd from "../../components/JsonLd";
+import ServiceExtras from "../../components/service/ServiceExtras";
 import { breadcrumbSchema, createMetadata, serviceSchema } from "../../lib/seo";
+import { softwareExtras } from "../../lib/service-content";
 
 const title = "Custom Software & App Development";
 const description =
@@ -32,6 +34,7 @@ export default function Software() {
         ])}
       />
       <SoftwareDevelopmentPage />
+      <ServiceExtras content={softwareExtras} />
     </>
   );
 }

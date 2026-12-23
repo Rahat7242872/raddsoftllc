@@ -6,7 +6,7 @@ import { breadcrumbSchema, createMetadata } from "../lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "Contact Us",
   description:
-    "Talk to Raddsoft LLC about US company formation, web and software development, or digital marketing. Message us on WhatsApp, call, or email today.",
+    "Talk to Raddsoft LLC about AI automation, cybersecurity, web and app development, or US company formation. Message us on WhatsApp, call, or email today.",
   path: "/contact",
   keywords: ["contact Raddsoft LLC", "free business consultation", "USA LLC help", "get a website quote"],
 });

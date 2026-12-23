@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { siteConfig } from "./site";
+import { projects } from "./projects";
+import { serviceGroups, siteConfig } from "./site";
 
 const OG_IMAGE = {
   url: "/opengraph-image",
@@ -64,6 +65,7 @@ export const organizationSchema = {
   email: siteConfig.email,
   telephone: "+13322329769",
   areaServed: "Worldwide",
+  ...(siteConfig.social.facebook && { sameAs: [siteConfig.social.facebook] }),
   address: {
     "@type": "PostalAddress",
     streetAddress: siteConfig.address.street,
@@ -78,6 +80,53 @@ export const organizationSchema = {
     opens: "09:00",
     closes: "18:00",
   },
+  slogan: siteConfig.tagline,
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Services",
+    itemListElement: serviceGroups.map((group) => ({
+      "@type": "OfferCatalog",
+      name: group.title,
+      itemListElement: group.links.map((service) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: service.title,
+          description: service.summary,
+          url: `${siteConfig.url}${service.href}`,
+        },
+      })),
+    })),
+  },
+};
+
+export const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteConfig.url}/#website`,
+  name: siteConfig.name,
+  url: siteConfig.url,
+  description: siteConfig.description,
+  inLanguage: "en-US",
+  publisher: { "@id": organizationId },
+};
+
+export const portfolioSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: `${siteConfig.name} projects`,
+  itemListElement: Object.values(projects).map((project, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "CreativeWork",
+      name: project.name,
+      genre: project.category,
+      description: project.summary,
+      url: project.external ? project.href : `${siteConfig.url}${project.href}`,
+      creator: { "@id": organizationId },
+    },
+  })),
 };
 
 export function serviceSchema(name: string, description: string, path: string) {
@@ -101,6 +150,18 @@ export function breadcrumbSchema(items: { name: string; path: string }[]) {
       position: index + 1,
       name: item.name,
       item: `${siteConfig.url}${item.path}`,
+    })),
+  };
+}
+
+export function faqSchema(faqs: readonly { question: string; answer: string }[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
     })),
   };
 }

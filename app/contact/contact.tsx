@@ -1,50 +1,13 @@
 "use client";
 
-import { FormEvent, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, CheckCircle2, Clock, Mail, MapPin, Phone } from "lucide-react";
-import { siteConfig, whatsappUrl } from "../lib/site";
-
-const serviceOptions = [
-  "USA LLC Formation",
-  "EIN & ITIN Services",
-  "Business Bank Account",
-  "Web Development",
-  "Software Development",
-  "Mobile App Development",
-  "Digital Marketing",
-  "Amazon Seller Setup",
-];
-
-const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 p-3.5 text-base text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white";
-const labelClass = "mb-1.5 block text-sm font-semibold text-slate-700";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { FaFacebookF } from "react-icons/fa";
+import ConsultationForm from "../components/ConsultationForm";
+import { siteConfig } from "../lib/site";
 
 export default function ContactClient() {
-  const [sent, setSent] = useState(false);
   const { address } = siteConfig;
-
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const form = new FormData(event.currentTarget);
-    const value = (key: string) => String(form.get(key) ?? "").trim();
-
-    const message = [
-      "Hello Raddsoft LLC, I would like to discuss a project.",
-      "",
-      `Name: ${value("name")}`,
-      `Email: ${value("email")}`,
-      value("company") && `Company: ${value("company")}`,
-      `Service: ${value("service")}`,
-      "",
-      value("message"),
-    ]
-      .filter((line) => line !== "")
-      .join("\n");
-
-    window.open(whatsappUrl(message), "_blank", "noopener,noreferrer");
-    setSent(true);
-  };
 
   const contactItems = [
     {
@@ -65,6 +28,19 @@ export default function ContactClient() {
         </a>
       ),
     },
+    ...(siteConfig.social.facebook
+      ? [
+          {
+            icon: FaFacebookF,
+            title: "Facebook",
+            content: (
+              <a href={siteConfig.social.facebook} target="_blank" rel="noopener noreferrer" className="hover:text-white">
+                Visit our Facebook page
+              </a>
+            ),
+          },
+        ]
+      : []),
     {
       icon: MapPin,
       title: "Address",
@@ -106,7 +82,7 @@ export default function ContactClient() {
             </span>
           </h1>
           <p className="mt-5 text-base text-slate-600 sm:text-lg">
-            Business setup, web development, mobile apps, payment gateway integration, and digital marketing.
+            AI automation, digital marketing, cybersecurity, web and mobile development, and USA business setup.
           </p>
         </div>
 
@@ -157,75 +133,13 @@ export default function ContactClient() {
             viewport={{ once: true }}
             className="lg:col-span-3"
           >
-            <div className="h-full rounded-3xl bg-white p-6 shadow-2xl sm:p-10">
+            <div className="relative h-full rounded-3xl bg-white p-6 shadow-2xl sm:p-10">
               <h2 className="mb-2 text-2xl font-bold text-slate-900 sm:text-3xl">Send Us A Message</h2>
               <p className="mb-7 text-sm text-slate-600">
                 Your message opens in WhatsApp, ready to send to our team.
               </p>
 
-              <form className="space-y-5" onSubmit={handleSubmit}>
-                <div className="grid gap-5 md:grid-cols-2">
-                  <div>
-                    <label htmlFor="name" className={labelClass}>Full Name</label>
-                    <input id="name" name="name" type="text" required autoComplete="name" className={inputClass} />
-                  </div>
-                  <div>
-                    <label htmlFor="email" className={labelClass}>Email Address</label>
-                    <input id="email" name="email" type="email" required autoComplete="email" className={inputClass} />
-                  </div>
-                </div>
-
-                <div>
-                  <label htmlFor="company" className={labelClass}>Company Name (optional)</label>
-                  <input id="company" name="company" type="text" autoComplete="organization" className={inputClass} />
-                </div>
-
-                <div>
-                  <label htmlFor="service" className={labelClass}>Service</label>
-                  <select id="service" name="service" required defaultValue="" className={inputClass}>
-                    <option value="" disabled>Select a service</option>
-                    {serviceOptions.map((option) => (
-                      <option key={option}>{option}</option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="message" className={labelClass}>Project Details</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    placeholder="Tell us about your project..."
-                    className={inputClass}
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-8 py-4 font-semibold text-white shadow-lg shadow-indigo-500/25 transition-all hover:-translate-y-0.5 sm:w-auto"
-                >
-                  Send via WhatsApp
-                  <ArrowRight size={18} aria-hidden="true" />
-                </button>
-
-                <div aria-live="polite">
-                  {sent && (
-                    <p className="flex items-start gap-2 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-800">
-                      <CheckCircle2 size={18} className="mt-0.5 shrink-0" aria-hidden="true" />
-                      <span>
-                        WhatsApp should now be open with your message. Press send there to reach us. No WhatsApp?
-                        Email us at{" "}
-                        <a href={`mailto:${siteConfig.email}`} className="font-semibold underline">
-                          {siteConfig.email}
-                        </a>
-                        .
-                      </span>
-                    </p>
-                  )}
-                </div>
-              </form>
+              <ConsultationForm />
             </div>
           </motion.div>
         </div>

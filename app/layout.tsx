@@ -5,8 +5,9 @@ import "./globals.css";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import JsonLd from "./components/JsonLd";
+import ReducedMotion from "./components/ReducedMotion";
 import WhatsAppButton from "./components/WhatsappButton";
-import { organizationSchema } from "./lib/seo";
+import { organizationSchema, websiteSchema } from "./lib/seo";
 import { siteConfig } from "./lib/site";
 
 const geistSans = Geist({
@@ -61,11 +62,13 @@ export default function RootLayout({
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-1000 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-indigo-700 focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[1000] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-indigo-700 focus:shadow-lg"
         >
           Skip to content
         </a>
         <JsonLd data={organizationSchema} />
+        <JsonLd data={websiteSchema} />
+        <ReducedMotion />
         <Header />
         <div id="main-content">{children}</div>
         <Footer />

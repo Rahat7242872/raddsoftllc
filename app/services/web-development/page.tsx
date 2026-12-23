@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import WebDevelopment from "./web";
 import JsonLd from "../../components/JsonLd";
+import ServiceExtras from "../../components/service/ServiceExtras";
 import { breadcrumbSchema, createMetadata, serviceSchema } from "../../lib/seo";
+import { webExtras } from "../../lib/service-content";
 
 const title = "Web Design & Development Services";
 const description =
@@ -18,6 +20,8 @@ export const metadata: Metadata = createMetadata({
     "React developer",
     "ecommerce website",
     "custom web application",
+    "website redesign",
+    "fintech web app development",
   ],
 });
 
@@ -32,6 +36,7 @@ export default function Web() {
         ])}
       />
       <WebDevelopment />
+      <ServiceExtras content={webExtras} />
     </>
   );
 }

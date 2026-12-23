@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { serviceLinks } from "../lib/site";
+import { serviceGroups } from "../lib/site";
 
 const navLinkClass = (active: boolean) =>
   `transition-colors hover:text-indigo-600 ${active ? "text-indigo-600" : ""}`;
@@ -16,13 +16,19 @@ export default function Header() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [mobileDropdownOpen, setMobileDropdownOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const progressRef = useRef<HTMLDivElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const servicesActive = pathname.startsWith("/services");
   const solid = scrolled || open;
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 20);
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = distance > 0 ? window.scrollY / distance : 0;
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
+    };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
@@ -74,7 +80,7 @@ export default function Header() {
 
         <nav
           aria-label="Main"
-          className="hidden items-center space-x-8 text-sm font-semibold tracking-wide text-slate-800 md:flex"
+          className="hidden items-center space-x-7 text-sm font-semibold tracking-wide text-slate-800 lg:flex"
         >
           <Link href="/" className={navLinkClass(pathname === "/")}>
             Home
@@ -85,10 +91,12 @@ export default function Header() {
             ref={dropdownRef}
             onMouseEnter={() => setDropdownOpen(true)}
             onMouseLeave={() => setDropdownOpen(false)}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) setDropdownOpen(false);
+            }}
           >
             <button
               type="button"
-              aria-haspopup="true"
               aria-expanded={dropdownOpen}
               onClick={() => setDropdownOpen((value) => !value)}
               className={`flex items-center gap-1 ${navLinkClass(servicesActive)}`}
@@ -101,25 +109,41 @@ export default function Header() {
             </button>
 
             {dropdownOpen && (
-              <div className="absolute left-0 top-full z-50 w-56 pt-1">
-                <div className="animate-fade-in overflow-hidden rounded-xl border border-slate-100 bg-white py-2 shadow-xl">
-                  {serviceLinks.map((service) => (
-                    <Link
-                      key={service.href}
-                      href={service.href}
-                      onClick={() => setDropdownOpen(false)}
-                      className={`block px-4 py-2.5 text-sm transition-colors hover:bg-indigo-50 hover:text-indigo-600 ${
-                        pathname === service.href ? "bg-indigo-50 text-indigo-600" : "text-slate-700"
-                      }`}
-                    >
-                      {service.title}
-                    </Link>
+              <div className="absolute left-1/2 top-full z-50 w-[52rem] -translate-x-1/3 pt-1 xl:-translate-x-1/2">
+                <div className="grid animate-fade-in grid-cols-3 gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-2xl shadow-indigo-950/10">
+                  {serviceGroups.map((group) => (
+                    <div key={group.title}>
+                      <p className="px-3 pb-2 text-sm font-bold text-indigo-700">{group.title}</p>
+                      <ul>
+                        {group.links.map((service) => (
+                          <li key={service.href}>
+                            <Link
+                              href={service.href}
+                              onClick={() => setDropdownOpen(false)}
+                              aria-current={pathname === service.href ? "page" : undefined}
+                              className={`block rounded-xl px-3 py-2.5 transition-colors hover:bg-indigo-50 hover:text-indigo-700 ${
+                                pathname === service.href ? "bg-indigo-50 text-indigo-700" : "text-slate-800"
+                              }`}
+                            >
+                              {service.title}
+                              <span className="block text-xs font-normal tracking-normal text-slate-600">{service.summary}</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
                   ))}
                 </div>
               </div>
             )}
           </div>
 
+          <Link href="/#industries" className={navLinkClass(false)}>
+            Industries
+          </Link>
+          <Link href="/#portfolio" className={navLinkClass(false)}>
+            Portfolio
+          </Link>
           <Link href="/about" className={navLinkClass(pathname === "/about")}>
             About
           </Link>
@@ -130,14 +154,14 @@ export default function Header() {
 
         <Link
           href="/contact"
-          className="hidden rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/30 md:block"
+          className="hidden rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-indigo-500/30 lg:block"
         >
-          Get a Quote
+          Free Consultation
         </Link>
 
         <button
           type="button"
-          className="p-2 text-slate-700 md:hidden"
+          className="p-2 text-slate-700 lg:hidden"
           onClick={() => setOpen((value) => !value)}
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
@@ -146,10 +170,17 @@ export default function Header() {
         </button>
       </div>
 
+      <div
+        ref={progressRef}
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 h-0.5 w-full origin-left bg-linear-to-r from-blue-600 via-indigo-600 to-cyan-400"
+        style={{ transform: "scaleX(0)" }}
+      />
+
       {open && (
         <nav
           aria-label="Mobile"
-          className="absolute left-0 top-full max-h-[calc(100dvh-5rem)] w-full animate-fade-in space-y-2 overflow-y-auto border-t border-slate-100 bg-white px-6 py-5 font-semibold text-slate-800 shadow-xl md:hidden"
+          className="absolute left-0 top-full max-h-[calc(100dvh-5rem)] w-full animate-fade-in space-y-2 overflow-y-auto border-t border-slate-100 bg-white px-6 py-5 font-semibold text-slate-800 shadow-xl lg:hidden"
         >
           <Link href="/" className="block border-b border-slate-100 py-3" onClick={closeMobile}>
             Home
@@ -173,20 +204,31 @@ export default function Header() {
 
             {mobileDropdownOpen && (
               <div className="ml-1 mt-3 space-y-1 border-l-2 border-indigo-100 pl-4 text-sm font-medium text-slate-600">
-                {serviceLinks.map((service) => (
-                  <Link
-                    key={service.href}
-                    href={service.href}
-                    className="block py-2 hover:text-indigo-600"
-                    onClick={closeMobile}
-                  >
-                    {service.title}
-                  </Link>
+                {serviceGroups.map((group) => (
+                  <div key={group.title} className="pb-2">
+                    <p className="pt-1 text-xs font-bold text-indigo-700">{group.title}</p>
+                    {group.links.map((service) => (
+                      <Link
+                        key={service.href}
+                        href={service.href}
+                        className="block py-2 hover:text-indigo-600"
+                        onClick={closeMobile}
+                      >
+                        {service.title}
+                      </Link>
+                    ))}
+                  </div>
                 ))}
               </div>
             )}
           </div>
 
+          <Link href="/#industries" className="block border-b border-slate-100 py-3" onClick={closeMobile}>
+            Industries
+          </Link>
+          <Link href="/#portfolio" className="block border-b border-slate-100 py-3" onClick={closeMobile}>
+            Portfolio
+          </Link>
           <Link href="/about" className="block border-b border-slate-100 py-3" onClick={closeMobile}>
             About
           </Link>
@@ -200,7 +242,7 @@ export default function Header() {
               className="block rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 py-3 text-center font-semibold text-white shadow-md"
               onClick={closeMobile}
             >
-              Get a Quote
+              Free Consultation
             </Link>
           </div>
         </nav>

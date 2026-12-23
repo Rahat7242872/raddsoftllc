@@ -29,13 +29,12 @@ export default function AboutRaddsoft() {
     <section className="bg-white px-4 py-16 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl text-center text-slate-900">
         <span className="rounded-full bg-indigo-50 px-3 py-1.5 text-xs font-bold uppercase tracking-widest text-indigo-600">
-          Why Raddsoft
+          About Us
         </span>
-        <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">About Us</h2>
+        <h2 className="mt-5 text-3xl font-extrabold tracking-tight sm:text-4xl md:text-5xl">Why Choose Raddsoft</h2>
         <p className="mx-auto mb-12 mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:mb-16 sm:text-xl">
-          <span className="font-semibold text-indigo-700">Raddsoft LLC</span> is a full-service digital agency
-          helping businesses establish, grow, and succeed online. From company setup and branding to software
-          and marketing, we deliver results with simplicity and precision.
+          <span className="font-semibold text-indigo-700">Raddsoft LLC</span> brings AI, marketing, security,
+          software, and US company setup under one roof, so your systems work together and you have one team to call.
         </p>
 
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 md:gap-8">

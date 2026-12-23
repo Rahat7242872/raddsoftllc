@@ -1,13 +1,16 @@
 import Link from "next/link";
 import { ArrowRight, Sparkles } from "lucide-react";
 import LottiePlayer from "../../components/LottiePlayer";
+import SceneFrame from "../../components/three/SceneFrame";
 import { siteConfig } from "../../lib/site";
 
 const chips = [
+  { label: "AI Automation", className: "bg-indigo-100 text-indigo-700" },
+  { label: "Cybersecurity", className: "bg-cyan-100 text-cyan-800" },
   { label: "USA Company Formation", className: "bg-blue-100 text-blue-700" },
   { label: "Web Development", className: "bg-emerald-100 text-emerald-700" },
   { label: "Mobile Apps", className: "bg-violet-100 text-violet-700" },
-  { label: "Growth Marketing", className: "bg-orange-100 text-orange-700" },
+  { label: "Growth Marketing", className: "bg-orange-100 text-orange-800" },
 ];
 
 const stats = [
@@ -30,15 +33,16 @@ export default function Hero() {
             </div>
 
             <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
-              Build, Launch &amp;
+              <span className="block">Build Smarter.</span>{" "}
+              <span className="block">Grow Faster.</span>{" "}
               <span className="block bg-linear-to-r from-blue-600 to-indigo-600 bg-clip-text pb-1 text-transparent">
-                Scale Your Business
+                Stay Secure.
               </span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg md:text-xl lg:mx-0">
-              We help entrepreneurs and companies establish businesses in the USA, build powerful web and
-              mobile applications, and accelerate growth with modern digital marketing.
+              We empower businesses with intelligent AI automation, performance-driven digital marketing, advanced
+              cybersecurity, and custom software solutions.
             </p>
 
             <ul className="mt-8 flex flex-wrap justify-center gap-2 sm:gap-3 lg:justify-start">
@@ -54,14 +58,14 @@ export default function Hero() {
                 href="/contact"
                 className="group inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-r from-blue-600 to-indigo-600 px-8 py-4 font-semibold text-white shadow-xl shadow-indigo-500/25 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-indigo-500/40"
               >
-                Start Your Project
+                Book a Free Consultation
                 <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
               </Link>
               <a
                 href="#services"
                 className="inline-flex items-center justify-center rounded-xl border-2 border-indigo-600 px-8 py-4 font-semibold text-indigo-700 transition-colors hover:bg-indigo-50"
               >
-                Explore Services
+                Explore Our Solutions
               </a>
             </div>
 
@@ -76,7 +80,11 @@ export default function Hero() {
           </div>
 
           <div className="mx-auto w-full max-w-sm sm:max-w-md lg:max-w-2xl">
-            <LottiePlayer src="/animation/hero.json" />
+            <SceneFrame
+              scene="core"
+              label="A 3D AI core surrounded by a network of connected nodes, orbiting rings, and a security shield. It follows the pointer and pulses when clicked."
+              fallback={<LottiePlayer src="/animation/hero.json" />}
+            />
           </div>
         </div>
       </div>

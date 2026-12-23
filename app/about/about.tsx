@@ -4,13 +4,13 @@ import Link from "next/link";
 import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle, Code2, Rocket, ShieldCheck } from "lucide-react";
-import { siteConfig } from "../lib/site";
+import { serviceLinks, siteConfig } from "../lib/site";
 
 const stats = [
   { value: siteConfig.stats.satisfaction, label: "Client Satisfaction" },
   { value: siteConfig.stats.projects, label: "Projects Delivered" },
   { value: siteConfig.stats.support, label: "WhatsApp Support" },
-  { value: "4", label: "Core Services" },
+  { value: String(serviceLinks.length), label: "Core Services" },
 ];
 
 const pillars = [

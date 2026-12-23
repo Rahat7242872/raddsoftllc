@@ -6,7 +6,7 @@ import { breadcrumbSchema, createMetadata } from "../lib/seo";
 export const metadata: Metadata = createMetadata({
   title: "About Us",
   description:
-    "Meet Raddsoft LLC, a digital agency helping founders worldwide set up US companies and grow with web, software, and data-driven marketing.",
+    "Meet Raddsoft LLC, the team behind NezoPay and Lurive. We build AI, software, and secure websites, and help founders set up US companies.",
   path: "/about",
   keywords: ["about Raddsoft LLC", "digital agency", "software development agency", "business setup partner"],
 });

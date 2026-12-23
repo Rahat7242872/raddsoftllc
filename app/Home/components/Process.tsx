@@ -1,20 +1,9 @@
 const steps = [
-  {
-    title: "Free Consultation",
-    description: "Tell us your goals. We recommend the right package and give you a clear price.",
-  },
-  {
-    title: "Plan & Paperwork",
-    description: "We collect what we need and map out your filings, product scope, or campaign.",
-  },
-  {
-    title: "Build & Launch",
-    description: "We handle the formation, development, or ad setup and keep you updated throughout.",
-  },
-  {
-    title: "Grow With Support",
-    description: "After launch, we help you maintain, improve, and scale what we built together.",
-  },
+  { title: "Discover", description: "Tell us your goals. We learn how you work today and what is holding you back." },
+  { title: "Strategize", description: "We recommend a plan with a clear scope, schedule, and price." },
+  { title: "Build", description: "We handle the development, automation, filings, or campaigns and keep you updated." },
+  { title: "Launch", description: "We test everything, go live, and show your team how it works." },
+  { title: "Optimize", description: "We measure results, fix weak spots, and help you scale what works." },
 ];
 
 export default function Process() {
@@ -26,13 +15,13 @@ export default function Process() {
             How It Works
           </span>
           <h2 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl md:text-5xl">
-            From Idea to Launch in Four Steps
+            From First Call to Steady Growth
           </h2>
         </div>
 
-        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
           {steps.map((step, index) => (
-            <li key={step.title} className="rounded-3xl border border-slate-200/70 bg-white p-7 shadow-sm">
+            <li key={step.title} className="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-sm">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-linear-to-br from-blue-600 to-indigo-600 font-bold text-white shadow-md shadow-indigo-500/20">
                 {index + 1}
               </span>
