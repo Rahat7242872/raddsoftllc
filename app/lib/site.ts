@@ -10,9 +10,8 @@ export const siteConfig = {
   phoneHref: "tel:+13322329769",
   whatsappNumber: "13322329769",
   social: {
-    // Paste the full page address, e.g. "https://www.facebook.com/your-page".
-    // The Facebook links stay hidden while this is empty.
-    facebook: "" as string,
+    // The Facebook links are hidden if this is empty.
+    facebook: "https://www.facebook.com/p/Raddsoft-LLC-61593116653213/" as string,
   },
   address: {
     street: "1001 S Main St STE 500",
