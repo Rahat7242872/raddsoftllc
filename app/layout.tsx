@@ -50,6 +50,8 @@ export const metadata: Metadata = {
     apple: "/logo/raddsoftllc.png",
   },
   formatDetection: { telephone: false },
+  // Google Search Console ownership check
+  verification: { google: "MJtmC9VEdNkdB8yvgtbP2vv7vMh4vkbqRW3ro3mumeE" },
 };
 
 export default function RootLayout({
